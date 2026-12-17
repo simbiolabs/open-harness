@@ -1,0 +1,15 @@
+{
+  "name": "task-cost",
+  "displayName": "Task Cost Tracker",
+  "version": "1.0.0",
+  "description": "Local hooks and a skill that record per-task token usage, cache hit ratio, subagent activity, and estimated USD spend in Cursor. List prices come from an editable pricing file and are not live billing.",
+  "author": {
+    "name": "Simbio Labs"
+  },
+  "homepage": "https://simbiolabs.com.br/ferramentas/custo",
+  "repository": "https://github.com/simbiolabs/open-harness",
+  "license": "Apache-2.0",
+  "keywords": ["cost", "tokens", "hooks", "observability", "harness"],
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

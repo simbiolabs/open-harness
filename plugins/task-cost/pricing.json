@@ -1,0 +1,83 @@
+{
+  "docs": "Optional editable list prices in USD per 1 million tokens. These figures are illustrative public list prices for local estimates. They are not live invoices, provider bills, or a promise of billing accuracy. Edit this file, or override individual keys in ~/.open-harness/task-cost/pricing.json (same shape). A user key replaces the bundled key with the same name. Matching is by model id prefix: the longest key wins, and the next character must be the end of the id or '-', '.', or '/'.",
+  "models": {
+    "claude-opus": {
+      "input_per_1m": 15,
+      "output_per_1m": 75,
+      "cache_read_per_1m": 1.5,
+      "cache_write_per_1m": 18.75
+    },
+    "claude-sonnet": {
+      "input_per_1m": 3,
+      "output_per_1m": 15,
+      "cache_read_per_1m": 0.3,
+      "cache_write_per_1m": 3.75
+    },
+    "claude-haiku": {
+      "input_per_1m": 1,
+      "output_per_1m": 5,
+      "cache_read_per_1m": 0.1,
+      "cache_write_per_1m": 1.25
+    },
+    "claude-3-5-haiku": {
+      "input_per_1m": 0.8,
+      "output_per_1m": 4,
+      "cache_read_per_1m": 0.08,
+      "cache_write_per_1m": 1
+    },
+    "claude-3-5-sonnet": {
+      "input_per_1m": 3,
+      "output_per_1m": 15,
+      "cache_read_per_1m": 0.3,
+      "cache_write_per_1m": 3.75
+    },
+    "claude-3-opus": {
+      "input_per_1m": 15,
+      "output_per_1m": 75,
+      "cache_read_per_1m": 1.5,
+      "cache_write_per_1m": 18.75
+    },
+    "gpt-4o": {
+      "input_per_1m": 2.5,
+      "output_per_1m": 10,
+      "cache_read_per_1m": 1.25,
+      "cache_write_per_1m": 2.5
+    },
+    "gpt-4.1": {
+      "input_per_1m": 2,
+      "output_per_1m": 8,
+      "cache_read_per_1m": 0.5,
+      "cache_write_per_1m": 2
+    },
+    "gpt-5": {
+      "input_per_1m": 1.25,
+      "output_per_1m": 10,
+      "cache_read_per_1m": 0.125,
+      "cache_write_per_1m": 1.25
+    },
+    "composer-2": {
+      "input_per_1m": 1.25,
+      "output_per_1m": 6,
+      "cache_read_per_1m": 0.125,
+      "cache_write_per_1m": 1.25
+    },
+    "composer": {
+      "input_per_1m": 1.25,
+      "output_per_1m": 6,
+      "cache_read_per_1m": 0.125,
+      "cache_write_per_1m": 1.25
+    },
+    "grok-4": {
+      "input_per_1m": 3,
+      "output_per_1m": 15,
+      "cache_read_per_1m": 0.75,
+      "cache_write_per_1m": 3.75
+    },
+    "cursor-grok": {
+      "input_per_1m": 3,
+      "output_per_1m": 15,
+      "cache_read_per_1m": 0.75,
+      "cache_write_per_1m": 3.75
+    }
+  }
+}

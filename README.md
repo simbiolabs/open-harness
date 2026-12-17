@@ -8,6 +8,12 @@ Open-source AI engineering harness skills and plugins by [Simbio Labs](https://s
 
 - `cheaper-subagents`: when spawning any subagent, worker, cloud agent, or delegated model call, pass the cheapest model tier that can do that task, then end the reply with every launch, its role, and the exact model and parameters.
 
+## Plugins
+
+### task-cost
+
+`plugins/task-cost` records per-task token usage, cache hit ratio, subagent activity, and estimated USD spend with local hooks for Cursor and Claude Code. The `task-cost` skill runs `plugins/task-cost/scripts/report.mjs` (`--last`, `--today`, `--week`, or `--conversation <id>`). Prices come from `plugins/task-cost/pricing.json` and are list estimates, not live billing. Cursor local hooks do not include subagent token counts. See [plugins/task-cost/README.md](plugins/task-cost/README.md). Marketplace entries point at `plugins/task-cost` in `.cursor-plugin/marketplace.json` and `.claude-plugin/marketplace.json`.
+
 ## Install
 
 ### CLI
