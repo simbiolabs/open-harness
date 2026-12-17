@@ -2,25 +2,25 @@
 
 Applies to the `Agent` tool (subagents spawned from Claude Code).
 
-## Model
+## Parameters
 
-Pass `model` on every `Agent` call. The cheapest capable tier is:
+Pass `model` on every `Agent` call:
 
 ```yaml
-model: haiku
+model: <cheapest-capable-model>
 ```
 
-Use `haiku` for lookup, exploration, formatting, and narrow edits. Step up to `sonnet` only when the task needs a larger judgment call (security, billing, schema, concurrency). Do not pass `opus` unless the user named it for that task.
-
-If this Claude Code build accepts an alias such as `haiku` and also a dated id, pass the alias `haiku` so the host resolves the current cheap tier.
-
-Omitting `model` lets Claude Code inherit the parent, which is often a flagship. Pass the field anyway.
+1. Read the model list this Claude Code build accepts for `Agent`.
+2. Pass the cheapest capable slug for the task. Lookup, exploration, formatting, and narrow edits stay on that tier.
+3. Step up one tier only when the task needs heavier judgment (architecture, security, billing, migrations), and only for that call.
+4. If the same tier is listed both as a short alias and as a dated id, pass the alias so the host resolves the current cheap tier.
+5. Do not omit `model`. Omitting it lets Claude Code inherit the parent, which is often a flagship.
 
 ## Report
 
 ```
 Subagents:
-- Agent (explore): haiku — list skill directories
+- Agent (explore): <cheapest-capable-model> - list skill directories
 ```
 
-One row per `Agent` call. Include the `subagent_type` when you set one.
+One row per `Agent` call. Include the `subagent_type` when you set one. Print the `model` value you sent.

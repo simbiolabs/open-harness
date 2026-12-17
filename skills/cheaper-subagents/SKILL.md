@@ -33,7 +33,7 @@ The last block of the user-facing reply is the launch report. Nothing about the 
 
 ```
 Subagents:
-- <role>: <model> <params> — <task in one line>
+- <role>: <model> <params> - <task in one line>
 ```
 
 `<role>` is the helper type or a short job name. `<model>` is the slug you passed. `<params>` is every model parameter you passed (`reasoning_effort`, context window, fast on/off, and any other key). `<task>` is what you asked it to do, not its output.
