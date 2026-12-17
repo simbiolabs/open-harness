@@ -1,0 +1,183 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    outputs:
+      markdown: ${{ steps.filter.outputs.markdown }}
+      json: ${{ steps.filter.outputs.json }}
+      yaml: ${{ steps.filter.outputs.yaml }}
+      shell: ${{ steps.filter.outputs.shell }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # Empty token selects local git diff so this job stays within contents: read.
+      - name: Filter changed paths
+        id: filter
+        uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
+        with:
+          token: ""
+          filters: |
+            markdown:
+              - '**/*.md'
+              - '**/*.markdown'
+            json:
+              - '**/*.json'
+            yaml:
+              - '**/*.yml'
+              - '**/*.yaml'
+            shell:
+              - '**/*.sh'
+              - '**/*.bash'
+
+  markdown:
+    name: markdown
+    needs: changes
+    if: needs.changes.outputs.markdown == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@07035fd053f7be764496c0f8d8f9f41f98305101 # v22.0.0
+        with:
+          config: .markdownlint.json
+          globs: |
+            **/*.md
+            **/*.markdown
+
+  json:
+    name: json
+    needs: changes
+    if: needs.changes.outputs.json == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Parse JSON files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git ls-files '*.json')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No JSON files to parse."
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            echo "Parsing $file"
+            python3 -m json.tool "$file" >/dev/null
+          done
+
+  yaml:
+    name: yaml
+    needs: changes
+    if: needs.changes.outputs.yaml == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=1.7.12
+          archive="actionlint_${version}_linux_amd64.tar.gz"
+          checksum="8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+          curl -fsSL -o "$archive" "https://github.com/rhysd/actionlint/releases/download/v${version}/${archive}"
+          echo "${checksum}  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" actionlint
+          sudo mv actionlint /usr/local/bin/actionlint
+
+      - name: Lint GitHub Actions workflows
+        shell: bash
+        run: actionlint -color
+
+      - name: Parse YAML files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check --quiet 'PyYAML==6.0.2'
+          mapfile -t files < <(git ls-files '*.yml' '*.yaml')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No YAML files to parse."
+            exit 0
+          fi
+          python3 - "${files[@]}" <<'PY'
+          import sys
+          import yaml
+
+          for path in sys.argv[1:]:
+              print(f"Parsing {path}")
+              with open(path, encoding="utf-8") as handle:
+                  yaml.safe_load(handle)
+          PY
+
+  shell:
+    name: shell
+    needs: changes
+    if: needs.changes.outputs.shell == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run shellcheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends shellcheck
+          fi
+          mapfile -t files < <(git ls-files '*.sh' '*.bash')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No shell scripts to check."
+            exit 0
+          fi
+          shellcheck "${files[@]}"
+
+  ci:
+    name: ci
+    needs: [changes, markdown, json, yaml, shell]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aggregate job results
+        shell: bash
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          MARKDOWN: ${{ needs.markdown.result }}
+          JSON: ${{ needs.json.result }}
+          YAML: ${{ needs.yaml.result }}
+          SHELL: ${{ needs.shell.result }}
+        run: |
+          set -euo pipefail
+          fail=0
+          for name in CHANGES MARKDOWN JSON YAML SHELL; do
+            result="${!name}"
+            echo "${name}=${result}"
+            case "$result" in
+              success|skipped) ;;
+              *)
+                echo "::error::${name} result is ${result}"
+                fail=1
+                ;;
+            esac
+          done
+          exit "$fail"
