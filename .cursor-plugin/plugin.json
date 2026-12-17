@@ -1,0 +1,20 @@
+{
+  "name": "open-harness",
+  "displayName": "Simbio Open Harness",
+  "version": "1.0.0",
+  "description": "Open-source AI engineering harness skills by Simbio Labs. Starts with cheaper-subagents: always pass the cheapest capable model when spawning a subagent, worker, or cloud agent, and report every launch.",
+  "author": {
+    "name": "Simbio Labs"
+  },
+  "homepage": "https://simbiolabs.com.br",
+  "repository": "https://github.com/simbiolabs/open-harness",
+  "license": "Apache-2.0",
+  "keywords": [
+    "harness",
+    "skills",
+    "subagents",
+    "cost-optimization",
+    "ai-engineering"
+  ],
+  "skills": "./skills"
+}
