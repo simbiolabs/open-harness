@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "open-harness",
+  "version": "1.0.0",
+  "description": "Open-source AI engineering harness skills by Simbio Labs. Starts with cheaper-subagents: always pass the cheapest capable model when spawning a subagent, worker, or cloud agent, and report every launch.",
+  "author": {
+    "name": "Simbio Labs"
+  },
+  "homepage": "https://simbiolabs.com.br",
+  "repository": "https://github.com/simbiolabs/open-harness",
+  "license": "Apache-2.0",
+  "skills": "./skills"
+}
