@@ -31,6 +31,15 @@ ln -s "$(pwd)" ~/.cursor/plugins/local/open-harness
 
 Restart the client so it loads `~/.cursor/plugins/local/open-harness`.
 
+### Cursor Team Marketplace
+
+Team and Enterprise admins can import this repository as a private marketplace:
+
+1. Open the Cursor Dashboard, then **Plugins & MCPs**.
+2. Choose **Add Marketplace**, then **Import from Repo**.
+3. Paste `https://github.com/simbiolabs/open-harness`.
+4. Enable **Auto Refresh** so pushes to the tracked branch re-index the manifest (`.cursor-plugin/marketplace.json`). The plugin entry name `open-harness` matches `.cursor-plugin/plugin.json`.
+
 ### Claude Code and Codex
 
 - Claude Code: `.claude-plugin/plugin.json` loads `./skills`. `.claude-plugin/marketplace.json` registers this repo with source `.`.
