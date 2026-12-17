@@ -1,0 +1,16 @@
+{
+  "name": "simbio-open-harness",
+  "owner": {
+    "name": "Simbio Labs"
+  },
+  "metadata": {
+    "description": "Open-source AI engineering harness skills and plugins by Simbio Labs."
+  },
+  "plugins": [
+    {
+      "name": "open-harness",
+      "source": ".",
+      "description": "Open-source AI engineering harness skills by Simbio Labs, starting with cheaper-subagents."
+    }
+  ]
+}
