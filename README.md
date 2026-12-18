@@ -1,41 +1,36 @@
 # Simbio Open Harness
 
-Open-source AI engineering harness skills and plugins by [Simbio Labs](https://simbiolabs.com.br). Companion site: [naturalintelligence.rocks](https://naturalintelligence.rocks).
+Open-source plugin marketplace by [Simbio Labs](https://simbiolabs.com.br). Companion site: [naturalintelligence.rocks](https://naturalintelligence.rocks).
 
-`open-harness` is the public plugin repository for those skills. The first skill keeps delegated model calls on the cheapest tier that can finish the task, and it asks the agent to print every launch it made.
+`simbiolabs/open-harness` is the marketplace catalog. It is not a plugin by itself. The two plugins live as siblings:
 
-## Included skills
+| Plugin | Path |
+| --- | --- |
+| `cheaper-subagents` | [`plugins/cheaper-subagents`](plugins/cheaper-subagents) |
+| `task-cost` | [`plugins/task-cost`](plugins/task-cost) |
 
-- `cheaper-subagents`: when spawning any subagent, worker, cloud agent, or delegated model call, pass the cheapest model tier that can do that task, then end the reply with every launch, its role, and the exact model and parameters.
+Marketplace catalogs:
+
+- Cursor, Grok Bot, and Muse: [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json)
+- Claude Code: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)
 
 ## Plugins
 
+### cheaper-subagents
+
+When spawning any subagent, worker, cloud agent, or delegated model call, pass the cheapest model tier that can do that task, then end the reply with every launch, its role, and the exact model and parameters. The skill and its host notes do not name a fixed model. See [plugins/cheaper-subagents/README.md](plugins/cheaper-subagents/README.md).
+
 ### task-cost
 
-`plugins/task-cost` records per-task token usage, cache hit ratio, subagent activity, and estimated USD spend with local hooks for Cursor and Claude Code. The `task-cost` skill runs `plugins/task-cost/scripts/report.mjs` (`--last`, `--today`, `--week`, or `--conversation <id>`). Prices come from `plugins/task-cost/pricing.json` and are list estimates, not live billing. Cursor local hooks do not include subagent token counts. See [plugins/task-cost/README.md](plugins/task-cost/README.md). Marketplace entries point at `plugins/task-cost` in `.cursor-plugin/marketplace.json` and `.claude-plugin/marketplace.json`.
+`plugins/task-cost` records per-task token usage, cache hit ratio, subagent activity, and estimated USD spend with local hooks for Cursor and Claude Code. The `task-cost` skill runs `plugins/task-cost/scripts/report.mjs` (`--last`, `--today`, `--week`, or `--conversation <id>`). Prices come from `plugins/task-cost/pricing.json` and are list estimates, not live billing. Cursor local hooks do not include subagent token counts. See [plugins/task-cost/README.md](plugins/task-cost/README.md).
 
 ## Install
 
-### CLI
+### Cursor Public Marketplace
 
-```bash
-npx skills add simbiolabs/open-harness
-```
+After this repository is published, install either plugin from the [Cursor Marketplace](https://cursor.com/marketplace). The catalog is `.cursor-plugin/marketplace.json`. Plugin ids are `cheaper-subagents` and `task-cost`.
 
-That installs the skills in this repository, including `skills/cheaper-subagents`.
-
-### Cursor, Grok Bot, and Muse
-
-Submit or install from the [Cursor Marketplace](https://cursor.com/marketplace/publish). The marketplace manifest is `.cursor-plugin/plugin.json` (`name`: `open-harness`).
-
-To test a local copy before publish:
-
-```bash
-mkdir -p ~/.cursor/plugins/local
-ln -s "$(pwd)" ~/.cursor/plugins/local/open-harness
-```
-
-Restart the client so it loads `~/.cursor/plugins/local/open-harness`.
+Publish or update the listing from the [marketplace publish flow](https://cursor.com/marketplace/publish). Point it at this repository. The root is the marketplace. Each plugin manifest lives inside its own directory (`plugins/<name>/.cursor-plugin/plugin.json`).
 
 ### Cursor Team Marketplace
 
@@ -44,14 +39,36 @@ Team and Enterprise admins can import this repository as a private marketplace:
 1. Open the Cursor Dashboard, then **Plugins & MCPs**.
 2. Choose **Add Marketplace**, then **Import from Repo**.
 3. Paste `https://github.com/simbiolabs/open-harness`.
-4. Enable **Auto Refresh** so pushes to the tracked branch re-index the manifest (`.cursor-plugin/marketplace.json`). The plugin entry name `open-harness` matches `.cursor-plugin/plugin.json`.
+4. Enable **Auto Refresh** so pushes to the tracked branch re-index `.cursor-plugin/marketplace.json`.
+5. Enable `cheaper-subagents` and `task-cost`. Their sources are `./plugins/cheaper-subagents` and `./plugins/task-cost`.
+
+### CLI
+
+Install one plugin's skills from the path inside this repo:
+
+```bash
+npx skills add simbiolabs/open-harness/plugins/cheaper-subagents
+npx skills add simbiolabs/open-harness/plugins/task-cost
+```
+
+### Local symlink
+
+From a checkout of this repository:
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+ln -s "$(pwd)/plugins/cheaper-subagents" ~/.cursor/plugins/local/cheaper-subagents
+ln -s "$(pwd)/plugins/task-cost" ~/.cursor/plugins/local/task-cost
+```
+
+Restart the client so it loads both directories under `~/.cursor/plugins/local`.
 
 ### Claude Code and Codex
 
-- Claude Code: `.claude-plugin/plugin.json` loads `./skills`. `.claude-plugin/marketplace.json` registers this repo with source `.`.
-- Codex: `.codex-plugin/plugin.json` loads `./skills`.
+Add this repository as a marketplace. Claude Code reads `.claude-plugin/marketplace.json`, which lists both plugins. Each plugin also has its own manifest:
 
-Add this repository as a local marketplace or plugin source in each host, using those manifests.
+- `plugins/cheaper-subagents/.claude-plugin/plugin.json` and `plugins/cheaper-subagents/.codex-plugin/plugin.json` load `./skills`.
+- `plugins/task-cost/.claude-plugin/plugin.json` loads `./skills` and `./hooks/claude-hooks.json`.
 
 ## License
 

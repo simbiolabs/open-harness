@@ -4,17 +4,17 @@
     "name": "Simbio Labs"
   },
   "metadata": {
-    "description": "Open-source AI engineering harness skills and plugins by Simbio Labs."
+    "description": "Open-source AI engineering plugin marketplace by Simbio Labs."
   },
   "plugins": [
     {
-      "name": "open-harness",
-      "source": ".",
-      "description": "Open-source AI engineering harness skills by Simbio Labs, starting with cheaper-subagents."
+      "name": "cheaper-subagents",
+      "source": "./plugins/cheaper-subagents",
+      "description": "Always pass the cheapest capable model when spawning a subagent, worker, or cloud agent, and report every launch."
     },
     {
       "name": "task-cost",
-      "source": "plugins/task-cost",
+      "source": "./plugins/task-cost",
       "description": "Local hooks and skill to track per-task token usage, cache hit ratio, subagent activity, and estimated USD spend in Cursor and Claude Code."
     }
   ]
