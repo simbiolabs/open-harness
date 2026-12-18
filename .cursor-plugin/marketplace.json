@@ -11,6 +11,11 @@
       "name": "open-harness",
       "source": ".",
       "description": "Open-source AI engineering harness skills by Simbio Labs, starting with cheaper-subagents."
+    },
+    {
+      "name": "task-cost",
+      "source": "plugins/task-cost",
+      "description": "Local hooks and skill to track per-task token usage, cache hit ratio, subagent activity, and estimated USD spend in Cursor and Claude Code."
     }
   ]
 }

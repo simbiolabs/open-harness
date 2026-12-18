@@ -12,6 +12,6 @@ This is the public open-source plugin repository for Simbio Labs (`https://simbi
 
 ## Conventions
 
-- Plugin `name` stays `open-harness` (lowercase kebab-case) in every manifest.
+- The root plugin `name` stays `open-harness` (lowercase kebab-case) in the root manifests. Extra plugins live under `plugins/<name>/` and are registered in both marketplace files.
 - Manifest paths stay relative to the repo root and must point at files or directories that exist.
 - License is Apache-2.0 (Copyright 2026 Simbio Labs).

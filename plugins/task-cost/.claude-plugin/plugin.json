@@ -1,0 +1,7 @@
+{
+  "name": "task-cost",
+  "version": "1.0.0",
+  "description": "Local hooks and a skill that record per-task token usage, cache hit ratio, subagent activity, and estimated USD spend in Claude Code. List prices come from an editable pricing file and are not live billing.",
+  "skills": "./skills",
+  "hooks": "./hooks/claude-hooks.json"
+}
